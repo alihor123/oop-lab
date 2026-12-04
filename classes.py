@@ -442,7 +442,6 @@ class HandLuggage(Luggage):
         super().__init__(owner_passport, weight, "Ручная кладь")
         self._size = size
         self._contents = contents if contents else []
-        self._restriction_description = None
     
     # Добавить предмет в содержимое
     def add_item(self, item: str):
@@ -484,12 +483,12 @@ class HandLuggage(Luggage):
     # Получить информацию о ручной клади
     def get_luggage_info(self):
         base_info = super().get_luggage_info()
-        self._restriction_description = (
+        restriction_description = (
             "соответствует" if self.check_restrictions() else "не соответствует"
         )
         dangerous = self.get_dangerous_items()
         danger_str = f", Опасные предметы: {', '.join(dangerous)}" if dangerous else ""
-        return f"{base_info}, Размер: {self._size} см, Ограничения: {self._restriction_description}{danger_str}"
+        return f"{base_info}, Размер: {self._size} см, Ограничения: {restriction_description}{danger_str}"
 
 
 # Регистрируемый багаж
