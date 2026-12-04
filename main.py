@@ -150,8 +150,7 @@ print("\n\n")
 
 #СОЗДАНИЕ РЕЙСА
 
-flight_number = "SU-123"
-flight1 = Flight(flight_number, aircraft1)
+flight1 = Flight("SU-123", aircraft1)
 flight1.add_crew_member(pilot1)
 flight1.add_crew_member(attendant1)
 flight1.add_crew_member(attendant2)
@@ -174,7 +173,7 @@ print("\n\n")
 #ПРОЦЕСС РЕГИСТРАЦИИ
 
 gate = terminal_a.find_available_gate()
-terminal_a.find_available_counter().assign_flight(flight_number)
+terminal_a.find_available_counter().assign_flight(flight1)
 
 passengers = [passenger1, passenger2, passenger3]
 

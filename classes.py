@@ -756,28 +756,28 @@ class CheckInCounter:
     def __init__(self, counter_number: str):
         self._counter_number = counter_number
         self._is_available = True
-        self._assigned_flight_number = None
+        self._assigned_flight = None
     
     # Проверить доступность
     def is_available(self):
         return self._is_available
     
     # Назначить рейс
-    def assign_flight(self, flight_number: str):
+    def assign_flight(self, flight: Flight):
         if self._is_available:
-            self._assigned_flight_number = flight_number
+            self._assigned_flight = flight
             self._is_available = False
             return True
         return False
     
     # Освободить стойку
     def release(self):
-        self._assigned_flight_number = None
+        self._assigned_flight = None
         self._is_available = True
     
     # Получить информацию о стойке
     def get_counter_info(self):
-        status = "свободна" if self._is_available else f"занята ({self._assigned_flight_number})"
+        status = "свободна" if self._is_available else f"занята ({self._assigned_flight._flight_number})"
         return f"Стойка {self._counter_number}: {status}"
 
 
