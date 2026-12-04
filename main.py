@@ -161,7 +161,7 @@ for passenger in passengers:
     print("Регистрация:", passenger._name)
     
     if checkin_service.check_in_passenger(passenger, flight1):
-        boarding_pass = checkin_service.generate_boarding_pass(passenger, flight1, gate._gate_number)
+        boarding_pass = format_boarding_pass(passenger, flight1, gate._gate_number)
         print("Регистрация успешна")
         print(boarding_pass.replace("\n", "\n  "))
     else:

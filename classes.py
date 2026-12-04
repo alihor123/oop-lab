@@ -852,8 +852,6 @@ class CheckInService:
     
     def __init__(self):
         self._registered_passengers = []
-        self._boarding_pass_title = "ПОСАДОЧНЫЙ ТАЛОН"
-        self._boarding_pass_labels = ("Пассажир", "Рейс", "Место", "Выход")
     
     # Зарегистрировать пассажира
     def check_in_passenger(self, passenger: Passenger, flight: Flight):
@@ -862,13 +860,16 @@ class CheckInService:
         
         self._registered_passengers.append(passenger)
         return True
-    
-    # Посадочный талон
-    def generate_boarding_pass(self, passenger: Passenger, flight: Flight, gate: str):
-        values = (passenger._name, flight._flight_number, passenger._seat_class, gate)
-        lines = [self._boarding_pass_title]
-        lines.extend(f"{label}: {value}" for label, value in zip(self._boarding_pass_labels, values))
-        return "\n".join(lines)
+
+
+def format_boarding_pass(passenger: Passenger, flight: Flight, gate: str) -> str:
+    return (
+        "ПОСАДОЧНЫЙ ТАЛОН\n"
+        f"Пассажир: {passenger._name}\n"
+        f"Рейс: {flight._flight_number}\n"
+        f"Место: {passenger._seat_class}\n"
+        f"Выход: {gate}"
+    )
 
 
 # Сервис безопасности
