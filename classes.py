@@ -777,11 +777,11 @@ class Terminal:
         self._counters.append(counter)
     
     # Найти свободный выход
-    def find_available_gate(self, priority=None):
-        gates = self._gates
-        if priority is not None:
-            gates = sorted(gates, key=priority)
-        return next((gate for gate in gates if gate.is_available()), None)
+    def find_available_gate(self):
+        for gate in self._gates:
+            if gate.is_available():
+                return gate
+        return None
     
     # Найти свободную стойку
     def find_available_counter(self):
