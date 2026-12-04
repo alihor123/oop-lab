@@ -524,6 +524,7 @@ class CheckedLuggage(Luggage):
 
 # Рейс
 class Flight(IBoardable, IFlyable, ICheckable):
+    _IN_FLIGHT_STATUS = "В полёте"
     
     def __init__(self, flight_number: str, aircraft: Aircraft):
         self._flight_number = flight_number
@@ -567,12 +568,12 @@ class Flight(IBoardable, IFlyable, ICheckable):
         if self._status != "Готов к взлёту":
             return False
         
-        self._status = "В полёте"
+        self._status = self._IN_FLIGHT_STATUS
         return True
     
     # Посадка
     def land(self):
-        if self._status != "В полёте":
+        if not self.is_in_flight():
             return False
         
         self._status = "Приземлился"
@@ -616,6 +617,9 @@ class Flight(IBoardable, IFlyable, ICheckable):
     # Получить статус
     def get_status(self):
         return self._status
+
+    def is_in_flight(self):
+        return self._status == self._IN_FLIGHT_STATUS
     
     # Получить информацию о рейсе
     def get_flight_info(self):
@@ -679,7 +683,7 @@ class Airline:
     
     # Получить активные рейсы
     def get_active_flights(self):
-        return [f for f in self._flights if f.get_status() == "В полёте"]
+        return [f for f in self._flights if f.is_in_flight()]
     
     # Получить информацию об авиакомпании
     def get_airline_info(self):
@@ -718,7 +722,7 @@ class Gate:
     def release_for_departed_flight(self):
         if self._assigned_flight is None:
             return False
-        if self._assigned_flight.get_status() != "В полёте":
+        if not self._assigned_flight.is_in_flight():
             return False
         self.release()
         return True
