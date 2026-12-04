@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
 
 
 # ИНТЕРФЕЙСЫ
@@ -73,13 +74,20 @@ class IFlyable(ABC):
 # ОБЩИЕ КЛАССЫ
 
 
+@dataclass(frozen=True)
+class PersonalDetails:
+    name: str
+    passport_number: str
+    date_of_birth: str
+
+
 # Абстрактный человек
 class Person(ABC):
     
-    def __init__(self, name: str, passport_number: str, date_of_birth):
-        self._name = name
-        self._passport_number = passport_number
-        self._date_of_birth = date_of_birth
+    def __init__(self, personal_details: PersonalDetails):
+        self._name = personal_details.name
+        self._passport_number = personal_details.passport_number
+        self._date_of_birth = personal_details.date_of_birth
 
     # Получить информацию
     @abstractmethod
@@ -96,8 +104,8 @@ class Person(ABC):
 # Пассажир
 class Passenger(Person, ILuggagable):
     
-    def __init__(self, name: str, passport_number: str, date_of_birth, ticket_number: str, seat_class: str):
-        super().__init__(name, passport_number, date_of_birth)
+    def __init__(self, personal_details: PersonalDetails, ticket_number: str, seat_class: str):
+        super().__init__(personal_details)
         self._ticket_number = ticket_number
         self._seat_class = seat_class
         self._luggage = []
@@ -168,8 +176,8 @@ class Passenger(Person, ILuggagable):
 # Абстрактный член экипажа
 class CrewMember(Person, ABC):
     
-    def __init__(self, name: str, passport_number: str, date_of_birth, employee_id: str, flight_hours: int):
-        super().__init__(name, passport_number, date_of_birth)
+    def __init__(self, personal_details: PersonalDetails, employee_id: str, flight_hours: int):
+        super().__init__(personal_details)
         self._employee_id = employee_id
         self._flight_hours = flight_hours
 
@@ -185,9 +193,9 @@ class CrewMember(Person, ABC):
 # Пилот
 class Pilot(CrewMember):
     
-    def __init__(self, name: str, passport_number: str, date_of_birth, employee_id: str, 
+    def __init__(self, personal_details: PersonalDetails, employee_id: str,
                  flight_hours: int, license_type: str):
-        super().__init__(name, passport_number, date_of_birth, employee_id, flight_hours)
+        super().__init__(personal_details, employee_id, flight_hours)
         self._license_type = license_type
         self._aircraft_certifications = []
 
@@ -228,9 +236,9 @@ class Pilot(CrewMember):
 # Бортпроводник
 class FlightAttendant(CrewMember):
     
-    def __init__(self, name: str, passport_number: str, date_of_birth, employee_id: str, 
+    def __init__(self, personal_details: PersonalDetails, employee_id: str,
                  flight_hours: int, has_medical_training: bool = False):
-        super().__init__(name, passport_number, date_of_birth, employee_id, flight_hours)
+        super().__init__(personal_details, employee_id, flight_hours)
         self._languages = []
         self._has_medical_training = has_medical_training
 

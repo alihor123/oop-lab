@@ -64,23 +64,35 @@ print("\n\n")
 
 #СОЗДАНИЕ ЭКИПАЖЕЙ
 
-pilot1 = Pilot("Иван Петров", "4518 234567", "1980-05-15", "P-001", 5000, "ATPL")
+pilot1 = Pilot(
+    PersonalDetails("Иван Петров", "4518 234567", "1980-05-15"),
+    "P-001", 5000, "ATPL",
+)
 pilot1.add_certification("Boeing 737")
 pilot1.add_certification("Airbus A320")
 
-pilot2 = Pilot("Сергей Смирнов", "4519 345678", "1985-08-20", "P-002", 3500, "CPL")
+pilot2 = Pilot(
+    PersonalDetails("Сергей Смирнов", "4519 345678", "1985-08-20"),
+    "P-002", 3500, "CPL",
+)
 pilot2.add_certification("Airbus A320")
 pilot2.add_certification("Airbus A319")
 
 print(pilot1.get_personal_info())
 print(pilot2.get_personal_info())
 
-attendant1 = FlightAttendant("Анна Иванова", "4520 456789", "1990-03-10", "FA-001", 1200, True)
+attendant1 = FlightAttendant(
+    PersonalDetails("Анна Иванова", "4520 456789", "1990-03-10"),
+    "FA-001", 1200, True,
+)
 attendant1.add_language("Русский")
 attendant1.add_language("Английский")
 attendant1.add_language("Немецкий")
 
-attendant2 = FlightAttendant("Мария Козлова", "4521 567890", "1992-07-25", "FA-002", 800)
+attendant2 = FlightAttendant(
+    PersonalDetails("Мария Козлова", "4521 567890", "1992-07-25"),
+    "FA-002", 800,
+)
 attendant2.add_language("Русский")
 attendant2.add_language("Английский")
 
@@ -90,7 +102,10 @@ print("\n\n")
 
 #СОЗДАНИЕ ПАССАЖИРОВ
 
-passenger1 = Passenger("Алексей Сидоров", "4522 678901", "1995-12-05", "SU-1234", "Economy")
+passenger1 = Passenger(
+    PersonalDetails("Алексей Сидоров", "4522 678901", "1995-12-05"),
+    "SU-1234", "Economy",
+)
 
 luggage1_1 = HandLuggage("4522 678901", 8.5, 50, ["книга", "ноутбук", "одежда"])
 luggage1_2 = CheckedLuggage("4522 678901", 20.0, False, False)
@@ -102,7 +117,10 @@ print(passenger1.get_personal_info())
 print(luggage1_1.get_luggage_info())
 print(luggage1_2.get_luggage_info())
 
-passenger2 = Passenger("Ольга Николаева", "4523 789012", "1988-04-18", "SU-1235", "Business")
+passenger2 = Passenger(
+    PersonalDetails("Ольга Николаева", "4523 789012", "1988-04-18"),
+    "SU-1235", "Business",
+)
 
 luggage2_1 = HandLuggage("4523 789012", 12.0, 60, ["косметика", "планшет"])
 luggage2_2 = CheckedLuggage("4523 789012", 18.5, True, True)
@@ -114,7 +132,10 @@ print(passenger2.get_personal_info())
 print(luggage2_1.get_luggage_info())
 print(luggage2_2.get_luggage_info())
 
-passenger3 = Passenger("Дмитрий Волков", "4524 890123", "1992-11-30", "SU-1236", "Economy")
+passenger3 = Passenger(
+    PersonalDetails("Дмитрий Волков", "4524 890123", "1992-11-30"),
+    "SU-1236", "Economy",
+)
 
 luggage3_1 = HandLuggage("4524 890123", 7.0, 45, ["телефон", "складной нож", "документы"])
 luggage3_2 = CheckedLuggage("4524 890123", 15.0, False, False)
