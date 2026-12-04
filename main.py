@@ -131,14 +131,13 @@ print("\n\n")
 
 flight_number = "SU-123"
 flight1 = Flight(flight_number, aircraft1)
-flight_status = FlightStatusService(flight1)
 flight1.add_crew_member(pilot1)
 flight1.add_crew_member(attendant1)
 flight1.add_crew_member(attendant2)
 
 aeroflot.add_flight(flight1)
 
-print(flight_status.get_flight_info())
+print(flight1.get_flight_info())
 print("Самолёт:", aircraft1._model)
 print("Командир:", pilot1._name)
 print("\n\n")
@@ -211,14 +210,14 @@ for passenger in passengers:
     else:
         print("Посадка отклонена")
 
-print(flight_status.get_flight_info())
+print(flight1.get_flight_info())
 print("\n\n")
 
 #ЗАВЕРШЕНИЕ ПОСАДКИ
 
 if boarding_service.complete_boarding(flight1):
     print("Посадка завершена")
-    print(flight_status.get_flight_info())
+    print(flight1.get_flight_info())
 else:
     print("Невозможно завершить посадку")
 print("\n\n")
@@ -252,7 +251,7 @@ print(f"Требуется топлива: {fuel_needed:.2f} литров")
 
 print("Подготовка к взлёту:")
 if flight1.prepare_for_takeoff():
-    print(flight_status.get_flight_info())
+    print(flight1.get_flight_info())
 else:
     print("Рейс не готов к взлёту")
 print("\n\n")
@@ -261,7 +260,7 @@ print("\n\n")
 
 print("Взлёт рейса", flight1._flight_number)
 if flight1.takeoff():
-    print(flight_status.get_flight_info())
+    print(flight1.get_flight_info())
     gate.release_for_departed_flight()
     print(gate.get_gate_info())
 else:
@@ -269,15 +268,15 @@ else:
 
 print("Полёт:")
 print("Экипаж:", flight1.get_crew_count(), "человек")
-print("Пассажиров:", flight_status.get_passenger_count())
-print("Статус:", flight_status.get_status())
+print("Пассажиров:", flight1.get_passenger_count())
+print("Статус:", flight1.get_status())
 print("\n\n")
 
 #ПОСАДКА САМОЛЁТА
 
 print("Посадка самолёта:")
 if flight1.land():
-    print(flight_status.get_flight_info())
+    print(flight1.get_flight_info())
 else:
     print("Ошибка посадки")
 print("\n\n")

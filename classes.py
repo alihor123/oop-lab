@@ -624,20 +624,6 @@ class Flight(IBoardable, IFlyable, ICheckable):
                 f"Пассажиров: {len(self._passengers)}, Экипаж: {len(self._crew)}")
 
 
-class FlightStatusService:
-    def __init__(self, flight: Flight):
-        self._flight = flight
-
-    def get_flight_info(self):
-        return self._flight.get_flight_info()
-
-    def get_status(self):
-        return self._flight.get_status()
-
-    def get_passenger_count(self):
-        return self._flight.get_passenger_count()
-
-
 # АВИАКОМПАНИЯ
 
 class Airline:
