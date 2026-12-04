@@ -130,6 +130,21 @@ class Passenger(Person, ILuggagable):
                     dangerous.extend(items)
         return dangerous
 
+    # Собрать нарушения по багажу пассажира
+    def get_luggage_violations(self):
+        violations = []
+        passenger = f"Пассажир {self._passport_number}"
+
+        dangerous_items = self.get_dangerous_items_list()
+        if dangerous_items:
+            violations.append(f"{passenger}: {', '.join(dangerous_items)}")
+
+        for luggage in self._luggage:
+            if isinstance(luggage, HandLuggage) and not luggage.check_restrictions():
+                violations.append(f"{passenger}: превышение габаритов/веса")
+
+        return violations
+
     # Удалить багаж
     def remove_luggage(self, luggage: 'Luggage'):
         if luggage in self._luggage:
@@ -592,15 +607,9 @@ class Flight(IBoardable, IFlyable, ICheckable):
     def get_dangerous_items(self):
         violations = []
         for passenger in self._passengers:
-            dangerous_items = passenger.get_dangerous_items_list()
-            if dangerous_items:
-                violations.append(f"Пассажир {passenger._passport_number}: {', '.join(dangerous_items)}")
-            
-            for luggage in passenger.get_luggage_list():
-                if isinstance(luggage, HandLuggage) and not luggage.check_restrictions():
-                    violations.append(f"Пассажир {passenger._passport_number}: превышение габаритов/веса")
-        
-        return "; ".join(violations) if violations else ""
+            violations.extend(passenger.get_luggage_violations())
+
+        return "; ".join(violations)
     
     # Добавить члена экипажа
     def add_crew_member(self, crew_member: CrewMember):
